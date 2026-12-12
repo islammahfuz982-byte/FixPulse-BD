@@ -31,7 +31,7 @@
 
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
         <div class="container">
-            <a class="navbar-brand text-warning" href="/">
+            <a class="navbar-brand text-warning" href="{% url 'home' %}">
                 <i class="fa-solid fa-bolt me-2"></i>FixPulse BD
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -40,7 +40,7 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link active" href="/">Home</a>
+                        <a class="nav-link active" href="{% url 'home' %}">Home</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#">Emergency Feed</a>
@@ -49,13 +49,14 @@
                         <a class="nav-link" href="#">Verified Technicians</a>
                     </li>
                 </ul>
-                <div class="d-flex gap-2">
+                <div class="d-flex gap-2 align-items-center">
                     {% if user.is_authenticated %}
+                        <span class="text-light small me-2">Hi, {{ user.first_name|default:user.username }}</span>
                         <a href="#" class="btn btn-outline-light btn-sm">Dashboard</a>
                         <a href="#" class="btn btn-danger btn-sm">Logout</a>
                     {% else %}
                         <a href="#" class="btn btn-outline-light btn-sm">Login</a>
-                        <a href="#" class="btn btn-warning btn-sm fw-bold">Register</a>
+                        <a href="{% url 'register' %}" class="btn btn-warning btn-sm fw-bold">Register</a>
                     {% endif %}
                 </div>
             </div>

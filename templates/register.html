@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-dark text-white text-center py-4">
+                    <h3 class="fw-bold mb-1 text-warning">Create Your FixPulse BD Account</h3>
+                    <p class="mb-0 small text-light">Choose your account type to get started</p>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <ul class="nav nav-pills nav-fill mb-4" id="registerTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active fw-bold" id="customer-tab" data-bs-toggle="pill" data-bs-target="#customer-pane" type="button">
+                                <i class="fa-solid fa-house-user me-2"></i>I Need Repair (Customer)
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-bold" id="tech-tab" data-bs-toggle="pill" data-bs-target="#tech-pane" type="button">
+                                <i class="fa-solid fa-screwdriver-wrench me-2"></i>I Am a Technician
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="customer-pane">
+                            <form method="POST">
+                                {% csrf_token %}
+                                <input type="hidden" name="role_type" value="customer">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Full Name</label>
+                                    {{ customer_form.first_name }}
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-semibold">Username</label>
+                                        {{ customer_form.username }}
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-semibold">Phone Number</label>
+                                        {{ customer_form.phone }}
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Email Address</label>
+                                    {{ customer_form.email }}
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Home Address</label>
+                                    {{ customer_form.address }}
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold">Password</label>
+                                    {{ customer_form.password }}
+                                </div>
+                                <button type="submit" class="btn btn-warning w-100 fw-bold py-2">
+                                    Register as Customer
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="tab-pane fade" id="tech-pane">
+                            <form method="POST" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <input type="hidden" name="role_type" value="technician">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Full Name</label>
+                                    {{ tech_form.first_name }}
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-semibold">Username</label>
+                                        {{ tech_form.username }}
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-semibold">Phone Number</label>
+                                        {{ tech_form.phone }}
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-semibold">Technical Specialty</label>
+                                        {{ tech_form.specialty }}
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-semibold">Experience (Years)</label>
+                                        {{ tech_form.experience_years }}
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Email Address</label>
+                                    {{ tech_form.email }}
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Service Area / Location</label>
+                                    {{ tech_form.address }}
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">NID Document (For Verification Badge)</label>
+                                    {{ tech_form.nid_document }}
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold">Password</label>
+                                    {{ tech_form.password }}
+                                </div>
+                                <button type="submit" class="btn btn-dark text-warning w-100 fw-bold py-2">
+                                    Register as Technician
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
