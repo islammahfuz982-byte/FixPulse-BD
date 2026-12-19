@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
-from django.contrib.auth import login
+from django.contrib.auth import login, logout, authenticate
 from .models import UserProfile, TechnicianProfile, ServiceRequest
 from .forms import CustomerRegistrationForm, TechnicianRegistrationForm
 
@@ -67,3 +67,28 @@ def register_view(request):
         'tech_form': tech_form,
     }
     return render(request, 'register.html', context)
+
+
+def login_view(request):
+    if request.user.is_authenticated:
+        return redirect('home')
+
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+        user = authenticate(request, username=username, password=password)
+
+        if user is not None:
+            login(request, user)
+            messages.success(request, f'Welcome back, {user.first_name or user.username}!')
+            return redirect('home')
+        else:
+            messages.error(request, 'Invalid username or password. Please try again.')
+
+    return render(request, 'login.html')
+
+
+def logout_view(request):
+    logout(request)
+    messages.info(request, 'You have been logged out successfully.')
+    return redirect('home')

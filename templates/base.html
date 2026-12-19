@@ -53,9 +53,9 @@
                     {% if user.is_authenticated %}
                         <span class="text-light small me-2">Hi, {{ user.first_name|default:user.username }}</span>
                         <a href="#" class="btn btn-outline-light btn-sm">Dashboard</a>
-                        <a href="#" class="btn btn-danger btn-sm">Logout</a>
+                        <a href="{% url 'logout' %}" class="btn btn-danger btn-sm">Logout</a>
                     {% else %}
-                        <a href="#" class="btn btn-outline-light btn-sm">Login</a>
+                        <a href="{% url 'login' %}" class="btn btn-outline-light btn-sm">Login</a>
                         <a href="{% url 'register' %}" class="btn btn-warning btn-sm fw-bold">Register</a>
                     {% endif %}
                 </div>
