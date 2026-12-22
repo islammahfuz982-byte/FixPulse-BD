@@ -4,22 +4,22 @@
 <div class="container py-4 py-md-5">
     <div class="soft-card p-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div>
-            <h3 class="fw-bold mb-1">স্বাগতম, {{ user.first_name|default:user.username }}</h3>
+            <h3 class="fw-bold mb-1"><span data-bn="স্বাগতম," data-en="Welcome,">স্বাগতম,</span> {{ user.first_name|default:user.username }}</h3>
             <p class="text-muted mb-0">
                 {% if role == 'technician' %}
                     <span class="badge rounded-pill px-3 py-2" style="background:#e0f2fe; color:#0284c7;">
-                        <i class="fa-solid fa-screwdriver-wrench me-1"></i>টেকনিশিয়ান অ্যাকাউন্ট
+                        <i class="fa-solid fa-screwdriver-wrench me-1"></i><span data-bn="টেকনিশিয়ান অ্যাকাউন্ট" data-en="Technician Account">টেকনিশিয়ান অ্যাকাউন্ট</span>
                     </span>
                 {% else %}
                     <span class="badge rounded-pill px-3 py-2" style="background:#ccfbf1; color:#0f766e;">
-                        <i class="fa-solid fa-house-user me-1"></i>গ্রাহক অ্যাকাউন্ট
+                        <i class="fa-solid fa-house-user me-1"></i><span data-bn="গ্রাহক অ্যাকাউন্ট" data-en="Customer Account">গ্রাহক অ্যাকাউন্ট</span>
                     </span>
                 {% endif %}
             </p>
         </div>
         <div class="d-flex gap-2">
-            <a href="{% url 'home' %}" class="btn btn-fp-outline btn-sm px-3 py-2">হোমে যান</a>
-            <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm rounded-3 px-3 py-2">লগআউট</a>
+            <a href="{% url 'home' %}" class="btn btn-fp-outline btn-sm px-3 py-2" data-bn="হোমে যান" data-en="Back Home">হোমে যান</a>
+            <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm rounded-3 px-3 py-2" data-bn="লগআউট" data-en="Logout">লগআউট</a>
         </div>
     </div>
 
@@ -28,28 +28,28 @@
             <div class="col-4">
                 <div class="soft-card p-3 p-md-4 text-center">
                     <h3 class="fw-bold mb-1" style="color:#d97706;">{{ open_count }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">খোলা কাজ</p>
+                    <p class="text-muted small mb-0 fw-semibold" data-bn="খোলা কাজ" data-en="Open">খোলা কাজ</p>
                 </div>
             </div>
             <div class="col-4">
                 <div class="soft-card p-3 p-md-4 text-center">
                     <h3 class="fw-bold mb-1" style="color:#0284c7;">{{ in_progress_count }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">চলমান</p>
+                    <p class="text-muted small mb-0 fw-semibold" data-bn="চলমান" data-en="In Progress">চলমান</p>
                 </div>
             </div>
             <div class="col-4">
                 <div class="soft-card p-3 p-md-4 text-center">
                     <h3 class="fw-bold mb-1" style="color:#16a34a;">{{ resolved_count }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">সম্পন্ন</p>
+                    <p class="text-muted small mb-0 fw-semibold" data-bn="সম্পন্ন" data-en="Resolved">সম্পন্ন</p>
                 </div>
             </div>
         </div>
 
         <div class="soft-card p-4">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                <h5 class="fw-bold mb-0">আমার কাজের তালিকা</h5>
+                <h5 class="fw-bold mb-0" data-bn="আমার কাজের তালিকা" data-en="My Requests">আমার কাজের তালিকা</h5>
                 <a href="#" class="btn btn-fp-primary btn-sm px-3 py-2">
-                    <i class="fa-solid fa-plus me-1"></i>নতুন অনুরোধ
+                    <i class="fa-solid fa-plus me-1"></i><span data-bn="নতুন অনুরোধ" data-en="New Request">নতুন অনুরোধ</span>
                 </a>
             </div>
             {% if my_requests %}
@@ -57,11 +57,11 @@
                     <table class="table table-hover align-middle mb-0">
                         <thead class="table-light">
                             <tr>
-                                <th>বিষয়</th>
-                                <th>ক্যাটাগরি</th>
-                                <th>জরুরিতা</th>
-                                <th>অবস্থা</th>
-                                <th>তারিখ</th>
+                                <th data-bn="বিষয়" data-en="Title">বিষয়</th>
+                                <th data-bn="ক্যাটাগরি" data-en="Category">ক্যাটাগরি</th>
+                                <th data-bn="জরুরিতা" data-en="Urgency">জরুরিতা</th>
+                                <th data-bn="অবস্থা" data-en="Status">অবস্থা</th>
+                                <th data-bn="তারিখ" data-en="Date">তারিখ</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -80,7 +80,7 @@
             {% else %}
                 <div class="text-center py-5 text-muted">
                     <i class="fa-solid fa-inbox fs-1 mb-2 opacity-50"></i>
-                    <p class="mb-0">আপনি এখনো কোনো কাজের অনুরোধ পোস্ট করেননি।</p>
+                    <p class="mb-0" data-bn="আপনি এখনো কোনো কাজের অনুরোধ পোস্ট করেননি।" data-en="You have not posted any requests yet.">আপনি এখনো কোনো কাজের অনুরোধ পোস্ট করেননি।</p>
                 </div>
             {% endif %}
         </div>
@@ -91,24 +91,24 @@
                 <div class="soft-card p-4 text-center">
                     <h5 class="fw-bold mb-1">
                         {% if tech_profile.is_verified %}
-                            <span style="color:#16a34a;"><i class="fa-solid fa-circle-check me-1"></i>যাচাইকৃত</span>
+                            <span style="color:#16a34a;"><i class="fa-solid fa-circle-check me-1"></i><span data-bn="যাচাইকৃত" data-en="Verified">যাচাইকৃত</span></span>
                         {% else %}
-                            <span style="color:#d97706;"><i class="fa-solid fa-clock me-1"></i>যাচাই চলছে</span>
+                            <span style="color:#d97706;"><i class="fa-solid fa-clock me-1"></i><span data-bn="যাচাই চলছে" data-en="Pending">যাচাই চলছে</span></span>
                         {% endif %}
                     </h5>
-                    <p class="text-muted small mb-0 fw-semibold">ভেরিফিকেশন অবস্থা</p>
+                    <p class="text-muted small mb-0 fw-semibold" data-bn="ভেরিফিকেশন অবস্থা" data-en="Verification Status">ভেরিফিকেশন অবস্থা</p>
                 </div>
             </div>
             <div class="col-6 col-md-4">
                 <div class="soft-card p-4 text-center">
                     <h3 class="fw-bold mb-1" style="color:#0284c7;">{{ assigned_jobs.count }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">গৃহীত কাজ</p>
+                    <p class="text-muted small mb-0 fw-semibold" data-bn="গৃহীত কাজ" data-en="Assigned Jobs">গৃহীত কাজ</p>
                 </div>
             </div>
             <div class="col-6 col-md-4">
                 <div class="soft-card p-4 text-center">
                     <h3 class="fw-bold mb-1" style="color:#d97706;">{{ open_jobs.count }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">নতুন জরুরি কাজ</p>
+                    <p class="text-muted small mb-0 fw-semibold" data-bn="নতুন জরুরি কাজ" data-en="Open Jobs">নতুন জরুরি কাজ</p>
                 </div>
             </div>
         </div>
@@ -116,16 +116,16 @@
         <div class="row g-4">
             <div class="col-lg-4">
                 <div class="soft-card p-4 h-100">
-                    <h6 class="fw-bold mb-3" style="color:#0f766e;">আমার তথ্য</h6>
-                    <p class="mb-2 small"><strong>কাজের ধরন:</strong> {{ tech_profile.get_specialty_display }}</p>
-                    <p class="mb-2 small"><strong>অভিজ্ঞতা:</strong> {{ tech_profile.experience_years }} বছর</p>
-                    <p class="mb-2 small"><strong>মোবাইল:</strong> {{ user_profile.phone }}</p>
-                    <p class="mb-0 small"><strong>এলাকা:</strong> {{ user_profile.address }}</p>
+                    <h6 class="fw-bold mb-3" style="color:#0f766e;" data-bn="আমার তথ্য" data-en="My Info">আমার তথ্য</h6>
+                    <p class="mb-2 small"><strong data-bn="কাজের ধরন:" data-en="Specialty:">কাজের ধরন:</strong> {{ tech_profile.get_specialty_display }}</p>
+                    <p class="mb-2 small"><strong data-bn="অভিজ্ঞতা:" data-en="Experience:">অভিজ্ঞতা:</strong> {{ tech_profile.experience_years }} <span data-bn="বছর" data-en="years">বছর</span></p>
+                    <p class="mb-2 small"><strong data-bn="মোবাইল:" data-en="Phone:">মোবাইল:</strong> {{ user_profile.phone }}</p>
+                    <p class="mb-0 small"><strong data-bn="এলাকা:" data-en="Area:">এলাকা:</strong> {{ user_profile.address }}</p>
                 </div>
             </div>
             <div class="col-lg-8">
                 <div class="soft-card p-4 h-100">
-                    <h6 class="fw-bold mb-3" style="color:#0f766e;">সাম্প্রতিক জরুরি কাজগুলো</h6>
+                    <h6 class="fw-bold mb-3" style="color:#0f766e;" data-bn="সাম্প্রতিক জরুরি কাজগুলো" data-en="Recent Open Requests">সাম্প্রতিক জরুরি কাজগুলো</h6>
                     {% if open_jobs %}
                         <ul class="list-group list-group-flush">
                             {% for job in open_jobs %}
@@ -139,7 +139,7 @@
                             {% endfor %}
                         </ul>
                     {% else %}
-                        <p class="text-muted text-center py-4 mb-0">এই মুহূর্তে কোনো নতুন জরুরি কাজ নেই।</p>
+                        <p class="text-muted text-center py-4 mb-0" data-bn="এই মুহূর্তে কোনো নতুন জরুরি কাজ নেই।" data-en="No open emergency jobs right now.">এই মুহূর্তে কোনো নতুন জরুরি কাজ নেই।</p>
                     {% endif %}
                 </div>
             </div>

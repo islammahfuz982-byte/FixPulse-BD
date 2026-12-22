@@ -66,6 +66,20 @@
             background-color: var(--fp-accent);
             color: var(--fp-primary-dark);
         }
+        .btn-lang-toggle {
+            background-color: #f1f5f9;
+            color: #0f766e;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 5px 12px;
+            transition: all 0.2s ease;
+        }
+        .btn-lang-toggle:hover {
+            background-color: #ccfbf1;
+            border-color: #0f766e;
+        }
         .soft-card {
             background: #ffffff;
             border: 1px solid #e2e8f0;
@@ -107,29 +121,35 @@
                 </span>
                 FixPulse BD
             </a>
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+            <div class="d-flex align-items-center gap-2 d-lg-none">
+                <button type="button" class="btn-lang-toggle lang-switch-btn">EN</button>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto mt-2 mt-lg-0 gap-lg-2">
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'home' %}"><i class="fa-solid fa-house me-1"></i>হোম</a>
+                        <a class="nav-link" href="{% url 'home' %}"><i class="fa-solid fa-house me-1"></i><span data-bn="হোম" data-en="Home">হোম</span></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#"><i class="fa-solid fa-bolt me-1"></i>জরুরি কাজ</a>
+                        <a class="nav-link" href="#"><i class="fa-solid fa-bolt me-1"></i><span data-bn="জরুরি কাজ" data-en="Emergency Feed">জরুরি কাজ</span></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#"><i class="fa-solid fa-user-check me-1"></i>টেকনিশিয়ান</a>
+                        <a class="nav-link" href="#"><i class="fa-solid fa-user-check me-1"></i><span data-bn="টেকনিশিয়ান" data-en="Technicians">টেকনিশিয়ান</span></a>
                     </li>
                 </ul>
                 <div class="d-flex flex-wrap gap-2 align-items-center mt-2 mt-lg-0">
+                    <button type="button" class="btn-lang-toggle lang-switch-btn d-none d-lg-inline-flex align-items-center gap-1">
+                        <i class="fa-solid fa-globe"></i><span class="lang-label">EN</span>
+                    </button>
                     {% if user.is_authenticated %}
                         <span class="text-muted small fw-semibold me-1">{{ user.first_name|default:user.username }}</span>
-                        <a href="{% url 'dashboard' %}" class="btn btn-fp-outline btn-sm px-3 py-2">ড্যাশবোর্ড</a>
-                        <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm rounded-3 px-3 py-2">লগআউট</a>
+                        <a href="{% url 'dashboard' %}" class="btn btn-fp-outline btn-sm px-3 py-2" data-bn="ড্যাশবোর্ড" data-en="Dashboard">ড্যাশবোর্ড</a>
+                        <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm rounded-3 px-3 py-2" data-bn="লগআউট" data-en="Logout">লগআউট</a>
                     {% else %}
-                        <a href="{% url 'login' %}" class="btn btn-fp-outline btn-sm px-3 py-2">লগইন</a>
-                        <a href="{% url 'register' %}" class="btn btn-fp-primary btn-sm px-3 py-2">অ্যাকাউন্ট খুলুন</a>
+                        <a href="{% url 'login' %}" class="btn btn-fp-outline btn-sm px-3 py-2" data-bn="লগইন" data-en="Login">লগইন</a>
+                        <a href="{% url 'register' %}" class="btn btn-fp-primary btn-sm px-3 py-2" data-bn="অ্যাকাউন্ট খুলুন" data-en="Register">অ্যাকাউন্ট খুলুন</a>
                     {% endif %}
                 </div>
             </div>
@@ -155,10 +175,42 @@
     <footer class="py-4 mt-5">
         <div class="container text-center">
             <p class="mb-1 fw-semibold text-dark">FixPulse BD</p>
-            <small>বাসা-বাড়ির জরুরি মেরামত ও বিশ্বস্ত টেকনিশিয়ান যোগাযোগ প্ল্যাটফর্ম</small>
+            <small data-bn="বাসা-বাড়ির জরুরি মেরামত ও বিশ্বস্ত টেকনিশিয়ান যোগাযোগ প্ল্যাটফর্ম" data-en="Emergency Home Repair & Verified Technician Platform">বাসা-বাড়ির জরুরি মেরামত ও বিশ্বস্ত টেকনিশিয়ান যোগাযোগ প্ল্যাটফর্ম</small>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function applyLanguage(lang) {
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-bn][data-en]').forEach(function(el) {
+                el.textContent = el.getAttribute('data-' + lang);
+            });
+            document.querySelectorAll('[data-bn-placeholder][data-en-placeholder]').forEach(function(el) {
+                el.placeholder = el.getAttribute('data-' + lang + '-placeholder');
+            });
+            document.querySelectorAll('.lang-switch-btn').forEach(function(btn) {
+                const label = btn.querySelector('.lang-label');
+                const nextText = lang === 'bn' ? 'EN' : 'বাং';
+                if (label) {
+                    label.textContent = nextText;
+                } else {
+                    btn.textContent = nextText;
+                }
+            });
+            localStorage.setItem('fp_lang', lang);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('fp_lang') || 'bn';
+            applyLanguage(savedLang);
+            document.querySelectorAll('.lang-switch-btn').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    const current = localStorage.getItem('fp_lang') || 'bn';
+                    applyLanguage(current === 'bn' ? 'en' : 'bn');
+                });
+            });
+        });
+    </script>
 </body>
 </html>

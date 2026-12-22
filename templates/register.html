@@ -6,19 +6,19 @@
         <div class="col-12 col-lg-7">
             <div class="soft-card p-4 p-md-5">
                 <div class="text-center mb-4">
-                    <h3 class="fw-bold mb-1" style="color:#0f766e;">নতুন অ্যাকাউন্ট খুলুন</h3>
-                    <p class="text-muted small mb-0">নিচে থেকে আপনার ধরন নির্বাচন করুন</p>
+                    <h3 class="fw-bold mb-1" style="color:#0f766e;" data-bn="নতুন অ্যাকাউন্ট খুলুন" data-en="Create an Account">নতুন অ্যাকাউন্ট খুলুন</h3>
+                    <p class="text-muted small mb-0" data-bn="নিচে থেকে আপনার ধরন নির্বাচন করুন" data-en="Choose your account type below">নিচে থেকে আপনার ধরন নির্বাচন করুন</p>
                 </div>
 
                 <ul class="nav nav-pills nav-fill mb-4 p-1 rounded-3" style="background:#f1f5f9;" id="registerTabs" role="tablist">
                     <li class="nav-item" role="presentation">
                         <button class="nav-link active fw-semibold rounded-3" id="customer-tab" data-bs-toggle="pill" data-bs-target="#customer-pane" type="button">
-                            <i class="fa-solid fa-house-user me-1"></i>গ্রাহক (কাজ করাতে চাই)
+                            <i class="fa-solid fa-house-user me-1"></i><span data-bn="গ্রাহক (কাজ করাতে চাই)" data-en="Customer">গ্রাহক (কাজ করাতে চাই)</span>
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link fw-semibold rounded-3" id="tech-tab" data-bs-toggle="pill" data-bs-target="#tech-pane" type="button">
-                            <i class="fa-solid fa-screwdriver-wrench me-1"></i>টেকনিশিয়ান (কাজ করতে চাই)
+                            <i class="fa-solid fa-screwdriver-wrench me-1"></i><span data-bn="টেকনিশিয়ান (কাজ করতে চাই)" data-en="Technician">টেকনিশিয়ান (কাজ করতে চাই)</span>
                         </button>
                     </li>
                 </ul>
@@ -29,32 +29,32 @@
                             {% csrf_token %}
                             <input type="hidden" name="role_type" value="customer">
                             <div class="mb-3">
-                                <label class="form-label fw-semibold">পূর্ণ নাম</label>
+                                <label class="form-label fw-semibold" data-bn="পূর্ণ নাম" data-en="Full Name">পূর্ণ নাম</label>
                                 {{ customer_form.first_name }}
                             </div>
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label class="form-label fw-semibold">ইউজারনেম</label>
+                                    <label class="form-label fw-semibold" data-bn="ইউজারনেম" data-en="Username">ইউজারনেম</label>
                                     {{ customer_form.username }}
                                 </div>
                                 <div class="col-md-6 mb-3">
-                                    <label class="form-label fw-semibold">মোবাইল নম্বর</label>
+                                    <label class="form-label fw-semibold" data-bn="মোবাইল নম্বর" data-en="Phone Number">মোবাইল নম্বর</label>
                                     {{ customer_form.phone }}
                                 </div>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label fw-semibold">ইমেইল</label>
+                                <label class="form-label fw-semibold" data-bn="ইমেইল" data-en="Email">ইমেইল</label>
                                 {{ customer_form.email }}
                             </div>
                             <div class="mb-3">
-                                <label class="form-label fw-semibold">বাসার ঠিকানা</label>
+                                <label class="form-label fw-semibold" data-bn="বাসার ঠিকানা" data-en="Home Address">বাসার ঠিকানা</label>
                                 {{ customer_form.address }}
                             </div>
                             <div class="mb-4">
-                                <label class="form-label fw-semibold">পাসওয়ার্ড</label>
+                                <label class="form-label fw-semibold" data-bn="পাসওয়ার্ড" data-en="Password">পাসওয়ার্ড</label>
                                 {{ customer_form.password }}
                             </div>
-                            <button type="submit" class="btn btn-fp-primary btn-lg w-100 py-2">
+                            <button type="submit" class="btn btn-fp-primary btn-lg w-100 py-2" data-bn="গ্রাহক হিসেবে নিবন্ধন করুন" data-en="Register as Customer">
                                 গ্রাহক হিসেবে নিবন্ধন করুন
                             </button>
                         </form>
@@ -65,46 +65,46 @@
                             {% csrf_token %}
                             <input type="hidden" name="role_type" value="technician">
                             <div class="mb-3">
-                                <label class="form-label fw-semibold">পূর্ণ নাম</label>
+                                <label class="form-label fw-semibold" data-bn="পূর্ণ নাম" data-en="Full Name">পূর্ণ নাম</label>
                                 {{ tech_form.first_name }}
                             </div>
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label class="form-label fw-semibold">ইউজারনেম</label>
+                                    <label class="form-label fw-semibold" data-bn="ইউজারনেম" data-en="Username">ইউজারনেম</label>
                                     {{ tech_form.username }}
                                 </div>
                                 <div class="col-md-6 mb-3">
-                                    <label class="form-label fw-semibold">মোবাইল নম্বর</label>
+                                    <label class="form-label fw-semibold" data-bn="মোবাইল নম্বর" data-en="Phone Number">মোবাইল নম্বর</label>
                                     {{ tech_form.phone }}
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label class="form-label fw-semibold">কাজের ধরন</label>
+                                    <label class="form-label fw-semibold" data-bn="কাজের ধরন" data-en="Specialty">কাজের ধরন</label>
                                     {{ tech_form.specialty }}
                                 </div>
                                 <div class="col-md-6 mb-3">
-                                    <label class="form-label fw-semibold">অভিজ্ঞতা (বছর)</label>
+                                    <label class="form-label fw-semibold" data-bn="অভিজ্ঞতা (বছর)" data-en="Experience (Years)">অভিজ্ঞতা (বছর)</label>
                                     {{ tech_form.experience_years }}
                                 </div>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label fw-semibold">ইমেইল</label>
+                                <label class="form-label fw-semibold" data-bn="ইমেইল" data-en="Email">ইমেইল</label>
                                 {{ tech_form.email }}
                             </div>
                             <div class="mb-3">
-                                <label class="form-label fw-semibold">কাজের এলাকা</label>
+                                <label class="form-label fw-semibold" data-bn="কাজের এলাকা" data-en="Service Area">কাজের এলাকা</label>
                                 {{ tech_form.address }}
                             </div>
                             <div class="mb-3">
-                                <label class="form-label fw-semibold">এনআইডি ছবি (যাচাইয়ের জন্য)</label>
+                                <label class="form-label fw-semibold" data-bn="এনআইডি ছবি (যাচাইয়ের জন্য)" data-en="NID Document (For Verification)">এনআইডি ছবি (যাচাইয়ের জন্য)</label>
                                 {{ tech_form.nid_document }}
                             </div>
                             <div class="mb-4">
-                                <label class="form-label fw-semibold">পাসওয়ার্ড</label>
+                                <label class="form-label fw-semibold" data-bn="পাসওয়ার্ড" data-en="Password">পাসওয়ার্ড</label>
                                 {{ tech_form.password }}
                             </div>
-                            <button type="submit" class="btn btn-fp-primary btn-lg w-100 py-2">
+                            <button type="submit" class="btn btn-fp-primary btn-lg w-100 py-2" data-bn="টেকনিশিয়ান হিসেবে নিবন্ধন করুন" data-en="Register as Technician">
                                 টেকনিশিয়ান হিসেবে নিবন্ধন করুন
                             </button>
                         </form>

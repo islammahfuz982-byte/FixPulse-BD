@@ -9,28 +9,29 @@
                     <div class="icon-circle" style="background:#ccfbf1; color:#0f766e;">
                         <i class="fa-solid fa-user-shield"></i>
                     </div>
-                    <h3 class="fw-bold mb-1">লগইন করুন</h3>
-                    <p class="text-muted small mb-0">আপনার ইউজারনেম ও পাসওয়ার্ড দিয়ে প্রবেশ করুন</p>
+                    <h3 class="fw-bold mb-1" data-bn="লগইন করুন" data-en="Login">লগইন করুন</h3>
+                    <p class="text-muted small mb-0" data-bn="আপনার ইউজারনেম ও পাসওয়ার্ড দিয়ে প্রবেশ করুন" data-en="Sign in with your username and password">আপনার ইউজারনেম ও পাসওয়ার্ড দিয়ে প্রবেশ করুন</p>
                 </div>
 
                 <form method="POST">
                     {% csrf_token %}
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">ইউজারনেম (Username)</label>
-                        <input type="text" name="username" class="form-control form-control-lg rounded-3" placeholder="আপনার ইউজারনেম লিখুন" required>
+                        <label class="form-label fw-semibold" data-bn="ইউজারনেম" data-en="Username">ইউজারনেম</label>
+                        <input type="text" name="username" class="form-control form-control-lg rounded-3" data-bn-placeholder="আপনার ইউজারনেম লিখুন" data-en-placeholder="Enter your username" placeholder="আপনার ইউজারনেম লিখুন" required>
                     </div>
                     <div class="mb-4">
-                        <label class="form-label fw-semibold">পাসওয়ার্ড (Password)</label>
-                        <input type="password" name="password" class="form-control form-control-lg rounded-3" placeholder="আপনার পাসওয়ার্ড লিখুন" required>
+                        <label class="form-label fw-semibold" data-bn="পাসওয়ার্ড" data-en="Password">পাসওয়ার্ড</label>
+                        <input type="password" name="password" class="form-control form-control-lg rounded-3" data-bn-placeholder="আপনার পাসওয়ার্ড লিখুন" data-en-placeholder="Enter your password" placeholder="আপনার পাসওয়ার্ড লিখুন" required>
                     </div>
-                    <button type="submit" class="btn btn-fp-primary btn-lg w-100 py-2">
+                    <button type="submit" class="btn btn-fp-primary btn-lg w-100 py-2" data-bn="প্রবেশ করুন" data-en="Sign In">
                         প্রবেশ করুন
                     </button>
                 </form>
 
                 <div class="text-center mt-4 pt-3 border-top">
                     <p class="small text-muted mb-0">
-                        নতুন ব্যবহারকারী? <a href="{% url 'register' %}" class="fw-bold text-decoration-none" style="color:#0f766e;">এখানে অ্যাকাউন্ট খুলুন</a>
+                        <span data-bn="নতুন ব্যবহারকারী?" data-en="New here?">নতুন ব্যবহারকারী?</span>
+                        <a href="{% url 'register' %}" class="fw-bold text-decoration-none" style="color:#0f766e;" data-bn="এখানে অ্যাকাউন্ট খুলুন" data-en="Create an account">এখানে অ্যাকাউন্ট খুলুন</a>
                     </p>
                 </div>
             </div>
