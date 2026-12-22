@@ -1,45 +1,54 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<section class="bg-dark text-white py-5 border-bottom border-warning border-4">
-    <div class="container py-4">
-        <div class="row align-items-center">
-            <div class="col-lg-7">
-                <span class="badge bg-warning text-dark fw-bold mb-3 px-3 py-2">
-                    <i class="fa-solid fa-shield-halved me-1"></i> Verified Emergency Repair Network
+<section class="py-5" style="background: linear-gradient(135deg, #ecfeff 0%, #f0fdfa 55%, #f8fafc 100%); border-bottom: 1px solid #e2e8f0;">
+    <div class="container py-2 py-lg-4">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <span class="badge rounded-pill px-3 py-2 mb-3 fw-semibold" style="background-color:#ccfbf1; color:#0f766e;">
+                    <i class="fa-solid fa-shield-halved me-1"></i>যাচাইকৃত টেকনিশিয়ান সেবা
                 </span>
-                <h1 class="display-5 fw-bold mb-3">
-                    Fast, Verified Home Repair & Emergency Dispatch in Bangladesh
+                <h1 class="display-5 fw-bold mb-3" style="color:#0f172a; line-height:1.25;">
+                    বাসার যেকোনো জরুরি মেরামতে বিশ্বস্ত মিস্ত্রি এখন হাতের নাগালে
                 </h1>
-                <p class="lead text-light opacity-75 mb-4">
-                    Facing a sudden gas leak, electrical short-circuit, or AC breakdown? Post an emergency ticket and connect directly with verified neighborhood technicians in minutes—with zero middleman commission.
+                <p class="fs-5 text-muted mb-4">
+                    গ্যাস লিক, কারেন্টের শর্ট সার্কিট, পানির পাম্প বা এসি নষ্ট হলে সহজেই আপনার এলাকার মিস্ত্রি খুঁজে নিন—কোনো বাড়তি কমিশন ছাড়াই।
                 </p>
                 <div class="d-flex flex-wrap gap-3">
-                    <a href="#" class="btn btn-warning btn-lg fw-bold px-4">
-                        <i class="fa-solid fa-triangle-exclamation me-2"></i>Post Emergency Request
+                    <a href="{% url 'register' %}" class="btn btn-fp-primary btn-lg px-4 py-3">
+                        <i class="fa-solid fa-plus-circle me-2"></i>কাজের অনুরোধ পাঠান
                     </a>
-                    <a href="#" class="btn btn-outline-light btn-lg px-4">
-                        <i class="fa-solid fa-user-check me-2"></i>Find Technicians
+                    <a href="{% url 'login' %}" class="btn btn-fp-outline btn-lg px-4 py-3">
+                        <i class="fa-solid fa-right-to-bracket me-2"></i>লগইন করুন
                     </a>
                 </div>
             </div>
-            <div class="col-lg-5 mt-4 mt-lg-0">
-                <div class="card bg-secondary bg-opacity-25 border-warning text-white p-4 shadow-lg">
-                    <h5 class="fw-bold text-warning mb-3"><i class="fa-solid fa-bolt me-2"></i>How FixPulse BD Works</h5>
-                    <ul class="list-unstyled mb-0">
-                        <li class="mb-3 d-flex align-items-start">
-                            <span class="badge bg-warning text-dark rounded-circle me-3 mt-1">1</span>
-                            <div><strong>Post Emergency Issue:</strong> Describe the fault, urgency, and your area.</div>
-                        </li>
-                        <li class="mb-3 d-flex align-items-start">
-                            <span class="badge bg-warning text-dark rounded-circle me-3 mt-1">2</span>
-                            <div><strong>Direct In-App Chat:</strong> Discuss ETA and fair fee directly with verified specialists.</div>
-                        </li>
-                        <li class="d-flex align-items-start">
-                            <span class="badge bg-warning text-dark rounded-circle me-3 mt-1">3</span>
-                            <div><strong>Track & Rate:</strong> Monitor repair progress and leave a 5-star review.</div>
-                        </li>
-                    </ul>
+            <div class="col-lg-6">
+                <div class="soft-card p-4 p-md-5 bg-white">
+                    <div class="text-center mb-4">
+                        <svg viewBox="0 0 280 140" class="img-fluid" style="max-height:150px;" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="20" y="30" width="240" height="95" rx="18" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+                            <path d="M90 85 L140 45 L190 85 V125 H90 Z" fill="#ffffff" stroke="#0f766e" stroke-width="4" stroke-linejoin="round"/>
+                            <rect x="128" y="92" width="24" height="33" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/>
+                            <circle cx="70" cy="52" r="18" fill="#e0f2fe"/>
+                            <path d="M63 52 L68 57 L78 46" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="212" cy="58" r="20" fill="#fef3c7"/>
+                            <path d="M212 45 V58 L220 63" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h5 class="fw-bold mb-3 text-center" style="color:#0f766e;">কিভাবে ব্যবহার করবেন?</h5>
+                    <div class="d-flex align-items-start gap-3 mb-3">
+                        <span class="badge rounded-circle d-flex align-items-center justify-content-center" style="width:28px;height:28px;background:#0f766e;color:#fff;">১</span>
+                        <div class="small"><strong>সমস্যার কথা লিখুন:</strong> কী নষ্ট হয়েছে এবং আপনার এলাকা কোনটি তা জানান।</div>
+                    </div>
+                    <div class="d-flex align-items-start gap-3 mb-3">
+                        <span class="badge rounded-circle d-flex align-items-center justify-content-center" style="width:28px;height:28px;background:#0f766e;color:#fff;">২</span>
+                        <div class="small"><strong>সরাসরি কথা বলুন:</strong> মিস্ত্রির সাথে কাজের খরচ ও আসার সময় ঠিক করুন।</div>
+                    </div>
+                    <div class="d-flex align-items-start gap-3">
+                        <span class="badge rounded-circle d-flex align-items-center justify-content-center" style="width:28px;height:28px;background:#0f766e;color:#fff;">৩</span>
+                        <div class="small"><strong>কাজ শেষ ও রেটিং:</strong> মেরামত শেষে আপনার অভিজ্ঞতা অনুযায়ী রেটিং দিন।</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -48,57 +57,67 @@
 
 <section class="py-5">
     <div class="container">
-        <div class="text-center mb-5">
-            <h2 class="fw-bold">Emergency Repair Categories</h2>
-            <p class="text-muted">Immediate technical dispatch for critical household infrastructure</p>
+        <div class="text-center mb-4 mb-md-5">
+            <h2 class="fw-bold">যেসব সেবা পাওয়া যাবে</h2>
+            <p class="text-muted mb-0">আপনার প্রয়োজনীয় ক্যাটাগরি বেছে নিন</p>
         </div>
-        <div class="row g-4">
-            <div class="col-md-6 col-lg-3">
-                <div class="card h-100 border-0 shadow-sm text-center p-4">
-                    <div class="text-danger fs-1 mb-3"><i class="fa-solid fa-fire-flame-curved"></i></div>
-                    <h5 class="fw-bold">Gas & Stove</h5>
-                    <p class="text-muted small">Pipeline leakage, burner repair, and emergency gas valve safety checks.</p>
+        <div class="row g-3 g-md-4">
+            <div class="col-6 col-lg-3">
+                <div class="soft-card h-100 text-center p-3 p-md-4">
+                    <div class="icon-circle" style="background:#fee2e2; color:#dc2626;">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                    </div>
+                    <h6 class="fw-bold mb-1">গ্যাস ও চুলা</h6>
+                    <p class="text-muted small mb-0">লাইন লিক, বার্নার ও ভালভ মেরামত</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="card h-100 border-0 shadow-sm text-center p-4">
-                    <div class="text-warning fs-1 mb-3"><i class="fa-solid fa-plug-circle-bolt"></i></div>
-                    <h5 class="fw-bold">Electrical & Wiring</h5>
-                    <p class="text-muted small">Short circuits, breaker trips, IPS/inverter setup, and main line faults.</p>
+            <div class="col-6 col-lg-3">
+                <div class="soft-card h-100 text-center p-3 p-md-4">
+                    <div class="icon-circle" style="background:#fef3c7; color:#d97706;">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h6 class="fw-bold mb-1">বিদ্যুৎ ও ওয়্যারিং</h6>
+                    <p class="text-muted small mb-0">শর্ট সার্কিট, ব্রেকার ও আইপিএস</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="card h-100 border-0 shadow-sm text-center p-4">
-                    <div class="text-info fs-1 mb-3"><i class="fa-solid fa-snowflake"></i></div>
-                    <h5 class="fw-bold">AC & Refrigerator</h5>
-                    <p class="text-muted small">Cooling failure, gas refill, compressor issues, and urgent servicing.</p>
+            <div class="col-6 col-lg-3">
+                <div class="soft-card h-100 text-center p-3 p-md-4">
+                    <div class="icon-circle" style="background:#e0f2fe; color:#0284c7;">
+                        <i class="fa-solid fa-snowflake"></i>
+                    </div>
+                    <h6 class="fw-bold mb-1">এসি ও ফ্রিজ</h6>
+                    <p class="text-muted small mb-0">ঠান্ডা না হওয়া, গ্যাস ও সার্ভিসিং</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="card h-100 border-0 shadow-sm text-center p-4">
-                    <div class="text-primary fs-1 mb-3"><i class="fa-solid fa-faucet-drip"></i></div>
-                    <h5 class="fw-bold">Plumbing & Pump</h5>
-                    <p class="text-muted small">Water pump motor failure, burst pipes, tank overflow, and tap leaks.</p>
+            <div class="col-6 col-lg-3">
+                <div class="soft-card h-100 text-center p-3 p-md-4">
+                    <div class="icon-circle" style="background:#dcfce7; color:#16a34a;">
+                        <i class="fa-solid fa-faucet-drip"></i>
+                    </div>
+                    <h6 class="fw-bold mb-1">পানি ও পাম্প</h6>
+                    <p class="text-muted small mb-0">পানির মোটর, পাইপ লিক ও ট্যাপ</p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<section class="bg-white py-5 border-top">
+<section class="py-4">
     <div class="container">
-        <div class="row text-center g-4">
-            <div class="col-md-4">
-                <h2 class="fw-bold text-primary">{{ total_technicians }}</h2>
-                <p class="text-muted mb-0 fw-semibold">Verified Technicians</p>
-            </div>
-            <div class="col-md-4">
-                <h2 class="fw-bold text-warning">{{ open_requests }}</h2>
-                <p class="text-muted mb-0 fw-semibold">Active Emergency Tickets</p>
-            </div>
-            <div class="col-md-4">
-                <h2 class="fw-bold text-success">{{ resolved_requests }}</h2>
-                <p class="text-muted mb-0 fw-semibold">Completed Household Repairs</p>
+        <div class="soft-card p-4 p-md-5">
+            <div class="row text-center g-4">
+                <div class="col-4">
+                    <h2 class="fw-bold mb-1" style="color:#0f766e;">{{ total_technicians }}</h2>
+                    <p class="text-muted small mb-0 fw-semibold">যাচাইকৃত মিস্ত্রি</p>
+                </div>
+                <div class="col-4 border-start border-end">
+                    <h2 class="fw-bold mb-1" style="color:#d97706;">{{ open_requests }}</h2>
+                    <p class="text-muted small mb-0 fw-semibold">চলমান অনুরোধ</p>
+                </div>
+                <div class="col-4">
+                    <h2 class="fw-bold mb-1" style="color:#16a34a;">{{ resolved_requests }}</h2>
+                    <p class="text-muted small mb-0 fw-semibold">সম্পন্ন কাজ</p>
+                </div>
             </div>
         </div>
     </div>
