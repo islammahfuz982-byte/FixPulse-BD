@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.contrib.auth import login, logout, authenticate
+from django.contrib.auth.decorators import login_required
 from .models import UserProfile, TechnicianProfile, ServiceRequest
 from .forms import CustomerRegistrationForm, TechnicianRegistrationForm
 
@@ -38,7 +39,7 @@ def register_view(request):
                 )
                 login(request, user)
                 messages.success(request, 'Welcome to FixPulse BD! Customer account created successfully.')
-                return redirect('home')
+                return redirect('dashboard')
 
         elif role_type == 'technician':
             tech_form = TechnicianRegistrationForm(request.POST, request.FILES)
@@ -60,7 +61,7 @@ def register_view(request):
                 )
                 login(request, user)
                 messages.success(request, 'Technician profile created! Pending admin verification badge.')
-                return redirect('home')
+                return redirect('dashboard')
 
     context = {
         'customer_form': customer_form,
@@ -71,7 +72,7 @@ def register_view(request):
 
 def login_view(request):
     if request.user.is_authenticated:
-        return redirect('home')
+        return redirect('dashboard')
 
     if request.method == 'POST':
         username = request.POST.get('username')
@@ -81,7 +82,7 @@ def login_view(request):
         if user is not None:
             login(request, user)
             messages.success(request, f'Welcome back, {user.first_name or user.username}!')
-            return redirect('home')
+            return redirect('dashboard')
         else:
             messages.error(request, 'Invalid username or password. Please try again.')
 
@@ -92,3 +93,33 @@ def logout_view(request):
     logout(request)
     messages.info(request, 'You have been logged out successfully.')
     return redirect('home')
+
+
+@login_required(login_url='login')
+def dashboard_view(request):
+    user_profile = UserProfile.objects.filter(user=request.user).first()
+    role = user_profile.role if user_profile else 'customer'
+
+    if role == 'technician':
+        tech_profile = TechnicianProfile.objects.filter(user=request.user).first()
+        assigned_jobs = ServiceRequest.objects.filter(assigned_technician=request.user).order_by('-created_at')
+        open_jobs = ServiceRequest.objects.filter(status='open').order_by('-created_at')[:5]
+        context = {
+            'role': role,
+            'user_profile': user_profile,
+            'tech_profile': tech_profile,
+            'assigned_jobs': assigned_jobs,
+            'open_jobs': open_jobs,
+        }
+    else:
+        my_requests = ServiceRequest.objects.filter(customer=request.user).order_by('-created_at')
+        context = {
+            'role': role,
+            'user_profile': user_profile,
+            'my_requests': my_requests,
+            'open_count': my_requests.filter(status='open').count(),
+            'in_progress_count': my_requests.filter(status='in_progress').count(),
+            'resolved_count': my_requests.filter(status='resolved').count(),
+        }
+
+    return render(request, 'dashboard.html', context)
